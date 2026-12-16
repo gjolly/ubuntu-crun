@@ -1,0 +1,17 @@
+#!/bin/sh
+# Smoke test for crun-krun: verify /usr/bin/krun is a symlink to crun,
+# reports libkrun support in --version, and verify libkrun.so.1 is loadable.
+set -eu
+
+test -L /usr/bin/krun
+krun --version
+krun --version | grep -qi "libkrun"
+
+# Verify libkrunfw5 and libkrun1 are installed and resolvable by the dynamic linker.
+ldconfig -p | grep -q "libkrun\.so\.1"
+ldconfig -p | grep -q "libkrunfw\.so\.5"
+
+if [ ! -e /dev/kvm ]; then
+    echo "SKIP: /dev/kvm not available in this environment" >&2
+    exit 77
+fi

@@ -17,3 +17,7 @@ Restrictions:
  isolation-machine,
  build-needed,
  needs-sudo,
+
+Tests: krun-smoke
+Depends: crun-krun
+Restrictions: skippable, allow-stderr

@@ -8,12 +8,23 @@ ifneq (,$(findstring $(DEB_HOST_ARCH),amd64 arm64))
   ENABLE_WASMEDGE := 1
 endif
 
+ifneq (,$(findstring $(DEB_HOST_ARCH),amd64 arm64 riscv64))
+  ENABLE_KRUN := 1
+endif
+
 ifeq ($(ENABLE_WASMEDGE),1)
   DEB_CONFIGOPTS += --with-wasmedge
 endif
 
+ifeq ($(ENABLE_KRUN),1)
+  DEB_CONFIGOPTS += --with-libkrun
+endif
+
 %:
 	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- $(DEB_CONFIGOPTS)
 
 override_dh_auto_clean:
 	-dh_auto_clean
@@ -40,8 +51,8 @@ execute_before_dh_auto_build:
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/tmp
 ifeq ($(ENABLE_WASMEDGE),1)
-	dh_link usr/bin/crun usr/bin/crun-wasm
-	dh_link usr/share/man/man1/crun.1 usr/share/man/man1/crun-wasm.1
+	dh_link -pcrun usr/bin/crun usr/bin/crun-wasm
+	dh_link -pcrun usr/share/man/man1/crun.1 usr/share/man/man1/crun-wasm.1
 endif
 	-$(RM) debian/tmp/usr/lib/*/*.la
 
@@ -50,3 +61,5 @@ execute_after_dh_gencontrol:
 	grep -q json-c debian/crun.substvars
 	# ensure we are linking against libblake3, and not building the embedded copy
 	grep -q blake3 debian/crun.substvars
+	# ensure crun itself does not hard-link libkrun1 (loaded via dlopen)
+	! grep -q libkrun debian/crun.substvars
