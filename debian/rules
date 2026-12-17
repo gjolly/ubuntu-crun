@@ -20,6 +20,9 @@ ifeq ($(ENABLE_KRUN),1)
   DEB_CONFIGOPTS += --with-libkrun
 endif
 
+# libblake3-dev is not available in noble; use crun's embedded blake3.
+DEB_CONFIGOPTS += --enable-embedded-blake3
+
 %:
 	dh $@
 
@@ -59,7 +62,5 @@ endif
 execute_after_dh_gencontrol:
 	# ensure we are linking against json-c, and not building the embedded copy
 	grep -q json-c debian/crun.substvars
-	# ensure we are linking against libblake3, and not building the embedded copy
-	grep -q blake3 debian/crun.substvars
 	# ensure crun itself does not hard-link libkrun1 (loaded via dlopen)
 	! grep -q libkrun debian/crun.substvars

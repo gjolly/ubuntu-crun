@@ -10,9 +10,7 @@ Build-Depends:
  debhelper-compat (= 13),
  go-md2man,
  gperf,
- libblake3-dev,
  libcap-dev,
- libcriu-dev [amd64 arm64 ppc64el s390x],
  libjson-c-dev,
  libkrun-dev [amd64 arm64 riscv64],
  libseccomp-dev,
@@ -29,8 +27,6 @@ Architecture: any
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
-Recommends:
- libcriu2 [amd64 arm64 ppc64el s390x],
 Suggests:
  libwasmedge0 [amd64 arm64],
 Description: lightweight OCI runtime for running containers
