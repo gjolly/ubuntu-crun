@@ -1,8 +1,11 @@
 crun (1.31-1ubuntu1~26.04) resolute; urgency=medium
 
-  * backport to resolute
+  * Backport to resolute:
+    - Build standalone crun-krun binary package (/usr/bin/krun ELF binary and
+      krun(1) manual page) only, leaving the distribution crun package
+      untouched.
 
- -- Gauthier Jolly <gauthier.jolly@canonical.com>  Thu, 17 Dec 2026 08:36:36 +0100
+ -- Gauthier Jolly <gauthier.jolly@canonical.com>  Fri, 18 Dec 2026 11:05:00 +0100
 
 crun (1.31-1ubuntu1) tenacious; urgency=medium
 

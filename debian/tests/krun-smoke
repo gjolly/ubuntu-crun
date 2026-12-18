@@ -1,9 +1,9 @@
 #!/bin/sh
-# Smoke test for crun-krun: verify /usr/bin/krun is a symlink to crun,
+# Smoke test for crun-krun: verify /usr/bin/krun is executable,
 # reports libkrun support in --version, and verify libkrun.so.1 is loadable.
 set -eu
 
-test -L /usr/bin/krun
+test -x /usr/bin/krun
 krun --version
 krun --version | grep -qi "libkrun"
 
