@@ -1,2 +1,3 @@
 usr/bin/crun-wasm
 usr/include/libcrun.h
+usr/lib/*/libcrun.a
