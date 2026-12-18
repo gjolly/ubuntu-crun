@@ -4,16 +4,8 @@ include /usr/share/dpkg/architecture.mk
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
-ifneq (,$(findstring $(DEB_HOST_ARCH),amd64 arm64))
-  ENABLE_WASMEDGE := 1
-endif
-
 ifneq (,$(findstring $(DEB_HOST_ARCH),amd64 arm64 riscv64))
   ENABLE_KRUN := 1
-endif
-
-ifeq ($(ENABLE_WASMEDGE),1)
-  DEB_CONFIGOPTS += --with-wasmedge
 endif
 
 ifeq ($(ENABLE_KRUN),1)
@@ -53,14 +45,14 @@ execute_before_dh_auto_build:
 
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/tmp
-ifeq ($(ENABLE_WASMEDGE),1)
-	dh_link -pcrun usr/bin/crun usr/bin/crun-wasm
-	dh_link -pcrun usr/share/man/man1/crun.1 usr/share/man/man1/crun-wasm.1
-endif
+	# Install the compiled binary directly as /usr/bin/krun so this backport
+	# only ships crun-krun and leaves the archive crun package untouched.
+	rm -f debian/tmp/usr/bin/krun debian/tmp/usr/share/man/man1/crun.1
+	mv debian/tmp/usr/bin/crun debian/tmp/usr/bin/krun
 	-$(RM) debian/tmp/usr/lib/*/*.la
 
 execute_after_dh_gencontrol:
 	# ensure we are linking against json-c, and not building the embedded copy
-	grep -q json-c debian/crun.substvars
-	# ensure crun itself does not hard-link libkrun1 (loaded via dlopen)
-	! grep -q libkrun debian/crun.substvars
+	grep -q json-c debian/crun-krun.substvars
+	# ensure krun itself does not hard-link libkrun1 (loaded via dlopen)
+	! grep -q libkrun debian/crun-krun.substvars

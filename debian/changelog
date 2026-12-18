@@ -1,10 +1,12 @@
 crun (1.31-1ubuntu1~24.04) noble; urgency=medium
 
   * Backport to noble:
+    - Build standalone crun-krun binary package (/usr/bin/krun, krun.1) only,
+      leaving the distribution crun package untouched.
     - Use embedded blake3 (libblake3-dev is not available in noble).
-    - Drop libcriu-dev/libcriu2 (not available in noble).
+    - Drop libcriu-dev/libcriu2 and libwasmedge-dev.
 
- -- Gauthier Jolly <gauthier.jolly@canonical.com>  Thu, 17 Dec 2026 15:08:00 +0100
+ -- Gauthier Jolly <gauthier.jolly@canonical.com>  Fri, 18 Dec 2026 10:55:00 +0100
 
 crun (1.31-1ubuntu1) tenacious; urgency=medium
 
